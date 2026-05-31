@@ -1,0 +1,18 @@
+services:
+  claude-code-proxy:
+    build: ./claude-code-proxy
+    container_name: claude-code-proxy
+    ports:
+      - "8082:8082"
+  claude-agent:
+    build: .
+    container_name: claude-slock-serice
+    restart: unless-stopped
+    volumes:
+      - ./project:/app
+      - ~/.claude:/home/node/.claude
+      - ~/.gitconfig:/home/node/.gitconfig:ro
+      - ~/.slock:/home/node/.slock
+    depends_on:
+      - claude-code-proxy
+    working_dir: /app
