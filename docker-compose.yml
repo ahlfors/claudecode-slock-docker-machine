@@ -6,7 +6,7 @@ services:
       - "8082:8082"
   claude-agent:
     build: .
-    container_name: claude-slock-serice
+    container_name: raft-computer-service
     restart: unless-stopped
     env_file:
       - .env
